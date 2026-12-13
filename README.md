@@ -120,9 +120,14 @@ Connect as `CYUSA_ADMIN/<your_password>@localhost:1521/d_29844_cyusa_museumtrack
 ---
 
 ## 9. References (APA 7th Edition)
-- Connolly, T., & Begg, C. (2015). *Database systems: A practical approach to design, implementation, and management* (6th ed.). Pearson.
-- Feuerstein, S., & Pribyl, B. (2014). *Oracle PL/SQL programming* (6th ed.). O'Reilly Media.
-- International Council of Museums. (2022). *ICOM guidelines for museum object loans and conservation documentation*. ICOM. https://icom.museum/
-- Oracle Corporation. (2021). *Oracle Database PL/SQL language reference (21c)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/
-- Oracle Corporation. (2021). *Oracle Database security guide (21c)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/21/dbseg/
-- The Metropolitan Museum of Art. (2024). *The Metropolitan Museum of Art Open Access CSV dataset*. GitHub. https://github.com/metmuseum/openaccess
+The Audit Office. (2005/06). *Management of heritage collections in local museums and art galleries, Part 5: Managing collection information*. Office of the Auditor-General New Zealand. https://ao.parliament.nz/2006/heritage/part5.htm
+
+Gallery Systems. (n.d.). *TMS Collections* [Product page]. https://www.gallerysystems.com/products-tms-suite/tms-collections/
+
+The Metropolitan Museum of Art. (n.d.). *The Met Open Access CSV* [Data set]. GitHub. https://github.com/metmuseum/openaccess
+
+Oracle. (n.d.). Providing security through authorization. In *Oracle APEX App Builder User's Guide*. https://docs.oracle.com/en/database/oracle/apex/24.1/htmdb/creating-an-authorization-scheme.html
+
+Taylor, J., & Spangler-Bickell, C. (2026). The costs of changing: Factors affecting museum loan specifications and their revision. *Studies in Conservation*, *71*(4), 373–388. https://doi.org/10.1080/00393630.2025.2515308
+
+Vohland, K. (2026). The development of a coherent museum collection database management system: Some reflections on the process. *Curator: The Museum Journal*, *69*(1), 122–128. https://doi.org/10.1111/cura.70001
