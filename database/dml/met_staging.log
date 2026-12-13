@@ -1,0 +1,211 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Sun Dec 13 05:52:28 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   met_staging.ctl
+Character Set UTF8 specified for all input.
+
+Data File:      MetObjects_sample_1500.csv
+  File processing option string: "STR '\n'"
+  Bad File:     MetObjects_sample_1500.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 50
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+
+Table STG_MET_OBJECTS, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+OBJECT_NUMBER                       FIRST   200   ,  O(") CHARACTER            
+IS_HIGHLIGHT                         NEXT    50   ,  O(") CHARACTER            
+IS_TIMELINE_WORK                     NEXT    50   ,  O(") CHARACTER            
+IS_PUBLIC_DOMAIN                     NEXT    50   ,  O(") CHARACTER            
+OBJECT_ID                            NEXT    50   ,  O(") CHARACTER            
+GALLERY_NUMBER                       NEXT    50   ,  O(") CHARACTER            
+DEPARTMENT                           NEXT   200   ,  O(") CHARACTER            
+ACCESSION_YEAR                       NEXT    50   ,  O(") CHARACTER            
+OBJECT_NAME                          NEXT   200   ,  O(") CHARACTER            
+TITLE                                NEXT  1000   ,  O(") CHARACTER            
+CULTURE                              NEXT   200   ,  O(") CHARACTER            
+PERIOD                               NEXT   200   ,  O(") CHARACTER            
+DYNASTY                              NEXT   200   ,  O(") CHARACTER            
+REIGN                                NEXT   200   ,  O(") CHARACTER            
+PORTFOLIO                            NEXT   500   ,  O(") CHARACTER            
+CONSTITUENT_ID                       NEXT   200   ,  O(") CHARACTER            
+ARTIST_ROLE                          NEXT   200   ,  O(") CHARACTER            
+ARTIST_PREFIX                        NEXT   500   ,  O(") CHARACTER            
+ARTIST_DISPLAY_NAME                  NEXT   500   ,  O(") CHARACTER            
+ARTIST_DISPLAY_BIO                   NEXT   500   ,  O(") CHARACTER            
+ARTIST_SUFFIX                        NEXT   200   ,  O(") CHARACTER            
+ARTIST_ALPHA_SORT                    NEXT   500   ,  O(") CHARACTER            
+ARTIST_NATIONALITY                   NEXT   300   ,  O(") CHARACTER            
+ARTIST_BEGIN_DATE                    NEXT   300   ,  O(") CHARACTER            
+ARTIST_END_DATE                      NEXT   300   ,  O(") CHARACTER            
+ARTIST_GENDER                        NEXT    50   ,  O(") CHARACTER            
+ARTIST_ULAN_URL                      NEXT   500   ,  O(") CHARACTER            
+ARTIST_WIKIDATA_URL                  NEXT   500   ,  O(") CHARACTER            
+OBJECT_DATE                          NEXT   200   ,  O(") CHARACTER            
+OBJECT_BEGIN_DATE                    NEXT    50   ,  O(") CHARACTER            
+OBJECT_END_DATE                      NEXT    50   ,  O(") CHARACTER            
+MEDIUM                               NEXT  1000   ,  O(") CHARACTER            
+DIMENSIONS                           NEXT  4000   ,  O(") CHARACTER            
+CREDIT_LINE                          NEXT  1000   ,  O(") CHARACTER            
+GEOGRAPHY_TYPE                       NEXT   100   ,  O(") CHARACTER            
+CITY                                 NEXT   100   ,  O(") CHARACTER            
+STATE                                NEXT   100   ,  O(") CHARACTER            
+COUNTY                               NEXT   100   ,  O(") CHARACTER            
+COUNTRY                              NEXT   100   ,  O(") CHARACTER            
+REGION                               NEXT   100   ,  O(") CHARACTER            
+SUBREGION                            NEXT   100   ,  O(") CHARACTER            
+LOCALE                               NEXT   100   ,  O(") CHARACTER            
+LOCUS                                NEXT   100   ,  O(") CHARACTER            
+EXCAVATION                           NEXT   100   ,  O(") CHARACTER            
+RIVER                                NEXT   100   ,  O(") CHARACTER            
+CLASSIFICATION                       NEXT   200   ,  O(") CHARACTER            
+RIGHTS_REPRODUCTION                  NEXT   200   ,  O(") CHARACTER            
+LINK_RESOURCE                        NEXT   300   ,  O(") CHARACTER            
+OBJECT_WIKIDATA_URL                  NEXT   300   ,  O(") CHARACTER            
+METADATA_DATE                        NEXT   100   ,  O(") CHARACTER            
+REPOSITORY                           NEXT   200   ,  O(") CHARACTER            
+TAGS                                 NEXT   300   ,  O(") CHARACTER            
+TAGS_AAT_URL                         NEXT   600   ,  O(") CHARACTER            
+TAGS_WIKIDATA_URL                    NEXT   600   ,  O(") CHARACTER            
+
+value used for ROWS parameter changed from 250 to 58
+Record 6: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 19: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 25: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 26: Rejected - Error on table STG_MET_OBJECTS, column IS_HIGHLIGHT.
+Field in data file exceeds maximum length
+Record 28: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 30: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 39: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 43: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 50: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 51: Rejected - Error on table STG_MET_OBJECTS, column IS_HIGHLIGHT.
+Field in data file exceeds maximum length
+Record 72: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 74: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 81: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 87: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 89: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 90: Rejected - Error on table STG_MET_OBJECTS, column OBJECT_NUMBER.
+no terminator found after TERMINATED and ENCLOSED field
+Record 99: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 102: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 104: Rejected - Error on table STG_MET_OBJECTS, column OBJECT_NUMBER.
+no terminator found after TERMINATED and ENCLOSED field
+Record 113: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 115: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 116: Rejected - Error on table STG_MET_OBJECTS, column IS_HIGHLIGHT.
+Field in data file exceeds maximum length
+Record 117: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 122: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 126: Rejected - Error on table STG_MET_OBJECTS, column PORTFOLIO.
+second enclosure string not present
+Record 127: Rejected - Error on table STG_MET_OBJECTS, column OBJECT_NUMBER.
+no terminator found after TERMINATED and ENCLOSED field
+Record 129: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 134: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 153: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 164: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 166: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 167: Rejected - Error on table STG_MET_OBJECTS, column OBJECT_NUMBER.
+no terminator found after TERMINATED and ENCLOSED field
+Record 169: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 170: Rejected - Error on table STG_MET_OBJECTS, column IS_HIGHLIGHT.
+Field in data file exceeds maximum length
+Record 175: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 179: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 193: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 194: Discarded - all columns null.
+Record 195: Rejected - Error on table STG_MET_OBJECTS, column OBJECT_NUMBER.
+no terminator found after TERMINATED and ENCLOSED field
+Record 198: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 208: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 214: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 222: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 225: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 232: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 234: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 243: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 250: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 255: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 258: Rejected - Error on table STG_MET_OBJECTS, column IS_HIGHLIGHT.
+Field in data file exceeds maximum length
+Record 261: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+Record 263: Rejected - Error on table STG_MET_OBJECTS, column DIMENSIONS.
+second enclosure string not present
+
+MAXIMUM ERROR COUNT EXCEEDED - Above statistics reflect partial run.
+
+Table STG_MET_OBJECTS:
+  211 Rows successfully loaded.
+  51 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  1 Row not loaded because all fields were null.
+
+
+Space allocated for bind array:                1047364 bytes(58 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:           263
+Total logical records rejected:        51
+Total logical records discarded:        1
+
+Run began on Sun Dec 13 05:52:28 2026
+Run ended on Sun Dec 13 05:52:29 2026
+
+Elapsed time was:     00:00:00.47
+CPU time was:         00:00:00.07

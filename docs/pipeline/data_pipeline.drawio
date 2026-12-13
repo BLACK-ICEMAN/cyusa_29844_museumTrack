@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net" modified="2026-12-13T07:20:00.000Z" agent="MuseumTrack" version="24.0.0">
+  <diagram id="pipeline-8-stage" name="8-Stage Data Pipeline">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="MuseumTrack 8-Stage Data &amp; PL/SQL Pipeline (D_29844_CYUSA_MUSEUMTRACK_DB)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="140" y="30" width="880" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1. Raw Source&#xa;Met Open Access CSV&#xa;(211+ records)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. Quality Audit&#xa;dataset_card.md&#xa;Null &amp; duplicate counts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="120" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Staging Load&#xa;STG_MET_OBJECTS&#xa;05_staging_load.sql" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0F4C81;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="120" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. Clean &amp; Normalize&#xa;06_clean.sql&#xa;UNF -&gt; 1NF -&gt; 2NF -&gt; 3NF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0F4C81;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="120" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="5. PDB Storage&#xa;07_load_tables.sql&#xa;9 tables, 84 constraints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#1E3A5F;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="6. PL/SQL Engine&#xa;3 Fns, 3 Procs, Pkg&#xa;BULK COLLECT / FORALL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#8E3A47;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="300" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="7. Security &amp; Trace&#xa;Triggers, Autonomous Log&#xa;HOLIDAYS &amp; TKPROF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#8E3A47;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="300" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="8. Analytics &amp; App&#xa;Window Functions + Flask&#xa;Live PDB Operations UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="300" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s1" target="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s2" target="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s3" target="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s4" target="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="255" /><mxPoint x="165" y="255" /></Array></mxGeometry></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="s5" target="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="s6" target="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="s7" target="s8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#475569;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

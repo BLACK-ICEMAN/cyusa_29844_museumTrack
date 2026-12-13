@@ -1,0 +1,65 @@
+-- met_staging.ctl
+-- Name: Cyusa Bruno | ID: 29844 | Group: D | Project: MuseumTrack
+OPTIONS (SKIP=1, ERRORS=50)
+LOAD DATA
+CHARACTERSET UTF8
+INFILE 'MetObjects_sample_1500.csv' "STR '\n'"
+TRUNCATE INTO TABLE stg_met_objects
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(
+    object_number          CHAR(200),
+    is_highlight           CHAR(50),
+    is_timeline_work       CHAR(50),
+    is_public_domain       CHAR(50),
+    object_id              CHAR(50),
+    gallery_number         CHAR(50),
+    department             CHAR(200),
+    accession_year         CHAR(50),
+    object_name            CHAR(200),
+    title                  CHAR(1000),
+    culture                CHAR(200),
+    period                 CHAR(200),
+    dynasty                CHAR(200),
+    reign                  CHAR(200),
+    portfolio              CHAR(500),
+    constituent_id         CHAR(200),
+    artist_role            CHAR(200),
+    artist_prefix          CHAR(500),
+    artist_display_name    CHAR(500),
+    artist_display_bio     CHAR(500),
+    artist_suffix          CHAR(200),
+    artist_alpha_sort      CHAR(500),
+    artist_nationality     CHAR(300),
+    artist_begin_date      CHAR(300),
+    artist_end_date        CHAR(300),
+    artist_gender          CHAR(50),
+    artist_ulan_url        CHAR(500),
+    artist_wikidata_url    CHAR(500),
+    object_date            CHAR(200),
+    object_begin_date      CHAR(50),
+    object_end_date        CHAR(50),
+    medium                 CHAR(1000),
+    dimensions             CHAR(4000),
+    credit_line            CHAR(1000),
+    geography_type         CHAR(100),
+    city                   CHAR(100),
+    state                  CHAR(100),
+    county                 CHAR(100),
+    country                CHAR(100),
+    region                 CHAR(100),
+    subregion              CHAR(100),
+    locale                 CHAR(100),
+    locus                  CHAR(100),
+    excavation             CHAR(100),
+    river                  CHAR(100),
+    classification         CHAR(200),
+    rights_reproduction    CHAR(200),
+    link_resource          CHAR(300),
+    object_wikidata_url    CHAR(300),
+    metadata_date          CHAR(100),
+    repository             CHAR(200),
+    tags                   CHAR(300),
+    tags_aat_url           CHAR(600),
+    tags_wikidata_url      CHAR(600)
+)

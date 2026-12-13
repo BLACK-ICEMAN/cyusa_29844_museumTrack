@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuseumTrack — {{ role }} Console</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#ffffff; --text:#0f172a; --muted:#64748b; --accent:#8e3a47; --gold:#c9a24d; --ok:#15803d; --err:#b91c1c; }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f1ec; color: var(--text); }
+    header { background: var(--bg); color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--gold); }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    .hdr-right { display: flex; gap: 12px; align-items: center; }
+    .badge { background: rgba(201,162,77,0.2); color: var(--gold); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .logout { background: #334155; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; }
+    main { max-width: 1240px; margin: 22px auto; padding: 0 20px; }
+    .flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
+    .flash.success { background: #dcfce7; color: var(--ok); border-left: 4px solid var(--ok); }
+    .flash.error { background: #fee2e2; color: var(--err); border-left: 4px solid var(--err); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--panel); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border-top: 3px solid var(--accent); }
+    .kpi .val { font-size: 1.85rem; font-weight: 700; color: var(--bg); }
+    .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--panel); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.02rem; color: var(--bg); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin: 9px 0 4px; }
+    select, input { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
+    button { margin-top: 12px; background: var(--accent); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: var(--bg); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: var(--ok); padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 0.76rem; }
+    .pill-den { background: #fee2e2; color: var(--err); padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 0.76rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>MuseumTrack — {{ full_name }}</h1>
+      <small style="color:#cbd5e1;">Signed in as <strong>{{ username }}</strong> · PDB: {{ dsn }}</small>
+    </div>
+    <div class="hdr-right">
+      <span class="badge">ROLE: {{ role }}</span>
+      <a class="logout" href="/logout">Sign Out</a>
+    </div>
+  </header>
+  <main>
+    {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+
+    <section class="kpis">
+      <div class="kpi"><div class="val">{{ kpis.total_artworks }}</div><div class="lbl">Total Artworks</div></div>
+      <div class="kpi"><div class="val">{{ kpis.available_artworks }}</div><div class="lbl">Available (VW_AVAILABLE_ARTWORKS_RO)</div></div>
+      <div class="kpi"><div class="val">{{ kpis.active_loans }}</div><div class="lbl">Active / Pending / Overdue Loans</div></div>
+      <div class="kpi"><div class="val">{{ kpis.audit_events }}</div><div class="lbl">Security Audit Events</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Request Artwork Loan (SP_REQUEST_LOAN)</h2>
+        <form method="POST" action="/request-loan">
+          <label>Available Artwork</label>
+          <select name="artwork_id" required>
+            {% for a in available_artworks %}<option value="{{ a[0] }}">#{{ a[0] }} — {{ a[1] }} (Max {{ a[4] }}d)</option>{% endfor %}
+          </select>
+          {% if role != 'BORROWER' %}
+          <label>Borrower Institution</label>
+          <select name="borrower_id" required>
+            {% for b in borrowers %}<option value="{{ b[0] }}">#{{ b[0] }} — {{ b[1] }} [Accredited: {{ b[2] }}]</option>{% endfor %}
+          </select>
+          {% endif %}
+          <label>Duration (Days from {{ today_str }})</label>
+          <input type="number" name="duration_days" value="30" min="1" max="365" required />
+          <button type="submit">Submit Loan Request</button>
+        </form>
+        {% if role in ('ADMIN', 'CURATOR') %}
+        <form method="POST" action="/flag-overdue">
+          <button type="submit" class="secondary">Run BULK COLLECT/FORALL Overdue Scan</button>
+        </form>
+        {% endif %}
+      </div>
+
+      {% if role in ('ADMIN', 'CONSERVATOR') %}
+      <div class="card">
+        <h2>Conservator: Return ACTIVE/OVERDUE Loan (SP_RETURN_LOAN)</h2>
+        {% if returnable_loans %}
+        <form method="POST" action="/return-loan">
+          <label>Eligible Loan (ACTIVE or OVERDUE only)</label>
+          <select name="loan_id" required>
+            {% for l in returnable_loans %}<option value="{{ l[0] }}">Loan #{{ l[0] }} — {{ l[1] }} ({{ l[3] }})</option>{% endfor %}
+          </select>
+          <label>Inspector Name</label>
+          <input type="text" name="inspector_name" value="{{ full_name }}" required />
+          <label>Inspection Result</label>
+          <select name="check_result" required>
+            <option value="CLEARED">CLEARED</option>
+            <option value="NEEDS_REPAIR">NEEDS_REPAIR</option>
+          </select>
+          <label>Quarantine Days</label>
+          <input type="number" name="quarantine_days" value="21" min="0" max="90" required />
+          <label>Notes</label>
+          <input type="text" name="notes" value="Post-loan conservation inspection completed." required />
+          <button type="submit">Process Return &amp; Quarantine</button>
+        </form>
+        {% else %}
+          <p class="muted">No ACTIVE or OVERDUE loans to return right now.</p>
+        {% endif %}
+      </div>
+      {% elif role == 'CURATOR' %}
+      <div class="card">
+        <h2>Curator: Approve Pending &amp; Renew Active Loans</h2>
+        {% if pending_loans %}
+        <form method="POST" action="/approve-loan" style="margin-bottom:16px;">
+          <label>Approve PENDING Loan</label>
+          <select name="loan_id" required>
+            {% for l in pending_loans %}<option value="{{ l[0] }}">Loan #{{ l[0] }} — {{ l[1] }} ({{ l[2] }})</option>{% endfor %}
+          </select>
+          <button type="submit">Approve &amp; Activate Loan</button>
+        </form>
+        {% endif %}
+        {% if renewable_loans %}
+        <form method="POST" action="/renew-loan">
+          <label>Renew ACTIVE Loan (0 prior renewals)</label>
+          <select name="loan_id" required>
+            {% for l in renewable_loans %}<option value="{{ l[0] }}">Loan #{{ l[0] }} — {{ l[1] }} (Ends {{ l[5] }})</option>{% endfor %}
+          </select>
+          <label>Extra Days</label>
+          <input type="number" name="extra_days" value="15" min="1" max="90" required />
+          <button type="submit" class="secondary">Renew Loan (SP_RENEW_LOAN)</button>
+        </form>
+        {% else %}
+          <p class="muted">No eligible ACTIVE loans with 0 renewals.</p>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="card">
+        <h2>Loans Overview ({{ 'Your Institution' if role == 'BORROWER' else 'Read-Only View' }})</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Artwork</th><th>Borrower</th><th>Status</th><th>Days</th></tr></thead>
+          <tbody>{% for l in loans %}<tr><td>{{ l[0] }}</td><td>{{ l[1] }}</td><td>{{ l[2] }}</td><td>{{ l[3] }}</td><td>{{ l[4] }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+
+    {% if role == 'ADMIN' %}
+    <section class="grid">
+      <div class="card">
+        <h2>Approve PENDING Loans (Admin / Registrar)</h2>
+        {% if pending_loans %}
+        <form method="POST" action="/approve-loan">
+          <label>Pending Loan</label>
+          <select name="loan_id" required>
+            {% for l in pending_loans %}<option value="{{ l[0] }}">Loan #{{ l[0] }} — {{ l[1] }} ({{ l[2] }})</option>{% endfor %}
+          </select>
+          <button type="submit">Approve &amp; Activate Loan</button>
+        </form>
+        {% else %}
+          <p class="muted">No PENDING loans awaiting approval.</p>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h2>Renew ACTIVE Loan (SP_RENEW_LOAN)</h2>
+        {% if renewable_loans %}
+        <form method="POST" action="/renew-loan">
+          <label>Eligible Loan (ACTIVE, 0 renewals)</label>
+          <select name="loan_id" required>
+            {% for l in renewable_loans %}<option value="{{ l[0] }}">Loan #{{ l[0] }} — {{ l[1] }} (Ends {{ l[5] }})</option>{% endfor %}
+          </select>
+          <label>Extra Days</label>
+          <input type="number" name="extra_days" value="15" min="1" max="90" required />
+          <button type="submit" class="secondary">Renew Loan</button>
+        </form>
+        {% else %}
+          <p class="muted">No eligible ACTIVE loans with 0 renewals.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Super Admin: Create User Credentials (SP_CREATE_APP_USER)</h2>
+        <form method="POST" action="/create-user">
+          <label>Role</label>
+          <select name="role_code" required>
+            {% for code, label in roles %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+          </select>
+          <label>New Username</label>
+          <input type="text" name="new_username" placeholder="e.g. alice_curator" required />
+          <label>Full Name</label>
+          <input type="text" name="full_name" placeholder="e.g. Alice Mukamana" required />
+          <label>Password</label>
+          <input type="password" name="raw_password" required />
+          <label>Borrower ID (only if Role = BORROWER)</label>
+          <input type="number" name="borrower_id" placeholder="Leave blank for staff" />
+          <button type="submit">Create User in Oracle PDB</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Registered App Users (APP_USERS)</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Active</th><th>Created By</th></tr></thead>
+          <tbody>{% for u in users %}<tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td><td>{{ u[3] }}</td><td>{{ u[4] }}</td><td>{{ u[5] }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Live Security Audit Log (SECURITY_AUDIT_LOG)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>User</th><th>Timestamp</th><th>Table</th><th>Op</th><th>Status</th><th>Reason</th></tr></thead>
+        <tbody>
+          {% for log in audit_logs %}
+          <tr>
+            <td>{{ log[0] }}</td><td>{{ log[1] }}</td><td>{{ log[2] }}</td><td>{{ log[3] }}</td><td>{{ log[4] }}</td>
+            <td><span class="{{ 'pill-ok' if log[5] == 'ALLOWED' else 'pill-den' }}">{{ log[5] }}</span></td>
+            <td>{{ log[6] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

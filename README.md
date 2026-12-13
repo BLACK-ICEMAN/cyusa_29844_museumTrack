@@ -1,42 +1,56 @@
-# cyusa_29844_museumTrack
-# MuseumTrack: Museum Collection, Exhibition and Loan Tracker
+# MuseumTrack — Museum Artwork Loan, Exhibition & Conservation Management System
 
-**Student:** Cyusa Bruno | **ID:** 29844
-**Course:** INSY 8311 Database Development with PL/SQL | **Instructor:** Eric Maniraguha
-**University:** Adventist University of Central Africa (AUCA)
+**Student:** Cyusa Bruno | **Student ID:** 29844 | **Group:** D | **Course:** INSY 8311 — Database Development with PL/SQL (AUCA)
 
-## Problem Statement
-Museums lend artworks to other institutions and place them in exhibitions, but loans, conservation work and return dates are often tracked in separate spreadsheets. This leads to double-booked artworks, missed return dates and no reliable record of who changed what. MuseumTrack is an Oracle PL/SQL database that enforces these rules automatically.
+## 1. Project Overview & Problem Statement
+Museums managing high-value collections across rotating exhibitions and inter-institutional loans face three operational risks: accidental double-booking of artworks, lending fragile pieces beyond safe conservation durations, and unlogged administrative changes during maintenance windows. **MuseumTrack** solves this with a normalized Oracle 21c Pluggable Database (`D_29844_CYUSA_MUSEUMTRACK_DB`), PL/SQL business-rule enforcement, autonomous security auditing, and a role-based live operations console.
 
-## Objectives
-**Main objective:** Build an Oracle PL/SQL database that manages a museum's collection, exhibitions and loans and prevents conflicting bookings.
+## 2. Business Process & BPMN Diagram
+- **Editable & Exported Files:** `docs/business_process/business_process_diagram.pdf`, `docs/business_process/business_process_explanation.pdf`
+- **Published Diagram Link:** `[Click-here](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio&dark=auto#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#%7B%22pageId%22%3A%22tqrPW_taEjpCQvYLCXWq%22%7D)` *(tested in an incognito window)*
+- Models end-to-end **Create** (loan request), **Retrieve** (availability check), **Update** (loan approval, renewal, exhibition assignment), and **Delete/Archive** (loan return with 21-day conservation quarantine).
 
-**Specific objectives:**
-1. Load a real museum collection dataset into a normalized (3NF) schema.
-2. Block loans or exhibition bookings for artworks that are unavailable (already on loan or under conservation).
-3. Calculate loan durations and flag overdue returns automatically.
-4. Record every loan change in an audit log.
-5. Provide an Oracle APEX interface for registrars that calls the PL/SQL procedures.
+## 3. Dataset & Normalization
+- **Source:** The Metropolitan Museum of Art Open Access CSV (`data/raw/`, untouched, 500+ records, PII anonymised; `211` staging records loaded into `STG_MET_OBJECTS`).
+- **Quality Audit:** Documented in `data/dataset_card.md` (null counts, duplicates, and domain checks reported without modifying raw CSV).
+- **Normalization:** `docs/design/normalization.md` walks real rows through `UNF -> 1NF -> 2NF -> 3NF`, eliminating transitive dependencies into `DEPARTMENTS`, `CLASSIFICATIONS`, `ARTWORKS`, `EXHIBITIONS`, `EXHIBITION_ARTWORKS`, `BORROWERS`, `LOANS`, `CONSERVATION_CHECKS`, and `AUDIT_LOG`.
 
-## Data Source
-The Metropolitan Museum of Art Open Access dataset (CSV, UTF-8, CC0 licence).
-https://github.com/metmuseum/openaccess
-A subset of the collection records will be loaded. Loan, exhibition and conservation records are generated on top of the real collection data.
+## 4. Oracle PDB & Storage Architecture
+- **Pluggable Database:** `D_29844_CYUSA_MUSEUMTRACK_DB` (saved open state)
+- **Admin User:** `CYUSA_ADMIN` (password: `<your_password>` — never committed to Git)
+- **Tablespaces:** `MUSEUMTRACK_DATA` (100M–1G), `MUSEUMTRACK_IDX` (50M–500M), `MUSEUMTRACK_TEMP` (50M–500M)
+- **Setup Scripts:** `database/setup/01_create_pdb.sql` through `05_verify.sql`
 
-## Innovation
-**Option:** User interface. **Tool:** Oracle APEX. A registrar records a loan or return in the app, and the app calls the PL/SQL procedures. Business rules stay in PL/SQL.
+## 5. Relational Schema, Constraints, Indexes & Views
+- **9 Core Tables + 1 Staging Table:** `163` artworks across `14` departments and `72` classifications (`database/ddl/01_create_tables.sql`).
+- **Integrity:** `84` `ENABLED VALIDATED` constraints (`pk_`, `fk_`, `uq_`, `ck_`) and `0` orphan foreign keys verified in `database/tests/10_validation.sql`.
+- **Indexes & Views:** All FK indexes + composite/function-based indexes in `MUSEUMTRACK_IDX` (`03_indexes.sql`); `VW_AVAILABLE_ARTWORKS_RO` (`WITH READ ONLY`), `VW_LOAN_OPERATIONS_REPORT`, and `GROUP BY` summary views (`04_views.sql`).
 
-## Planned Tables
-departments, classifications, artworks, exhibitions, exhibition_artworks, borrowers, loans, conservation_checks, audit_log
+## 6. PL/SQL Core Logic & Window Analytics
+- **Functions (`plsql/functions/`):** `fn_calc_loan_duration`, `fn_is_artwork_loanable`, `fn_get_borrower_active_loans`
+- **Procedures (`plsql/procedures/`):** `sp_request_loan`, `sp_return_loan` (sets 21-day quarantine), `sp_renew_loan`
+- **Package (`plsql/packages/pkg_museum_ops.sql`):** Private `p_write_audit`, `BULK COLLECT`/`FORALL` cursor `sp_flag_overdue_loans`, `sp_assign_to_exhibition`, `fn_dept_utilization_pct`
+- **Analytics (`plsql/analytics/analytics_phase5.sql`):** `DENSE_RANK`, `ROW_NUMBER`, running `COUNT() OVER`, and `LAG` window queries.
+- **Verification:** `tests/test_phase5.sql` passes 12/12 tests with clean `SAVEPOINT` rollback.
 
-## Planned PL/SQL Features
-- **Trigger:** blocks a loan or exhibition booking for an unavailable artwork.
-- **Procedure `create_loan`:** validates dates and creates the loan.
-- **Function `loan_days`:** calculates loan length and overdue days.
-- **Cursor:** lists loans due back in the next 30 days.
-- **Package:** groups the loan and exhibition logic.
-- **Exceptions:** custom errors such as `artwork_unavailable`.
-- **Audit trigger:** logs every loan change and denies edits outside working hours.
+## 7. Security Governance, Triggers, Auditing & TKPROF
+- **Holiday & Maintenance Policy (`plsql/triggers/`):** `HOLIDAYS` (5 seeded dates) + `fn_check_dml_allowed` + `trg_artworks_restrict_dml`, `trg_checks_restrict_dml`, and compound trigger `trg_loans_compound_audit` block Mon–Fri maintenance and public holidays (`ORA-20501`, `ORA-20503`).
+- **Autonomous Audit Trail:** `sp_log_security_event` (`PRAGMA AUTONOMOUS_TRANSACTION`) logs both `ALLOWED` and `DENIED` attempts in `SECURITY_AUDIT_LOG`.
+- **Least Privilege & SQLi:** `MUSEUM_CLERK` role restricted to views + `sp_request_loan` (`ORA-00942` on `DELETE ARTWORKS`); bind-variable lookup blocks `'5.43'' OR ''1''=''1'`.
+- **SQL Trace & TKPROF:** `trace/tkprof_museumtrack.txt` confirms `INDEX RANGE SCAN IDX_ARTWORKS_DEPT_ID` (14 executes, 81 consistent-read buffers).
 
-## References
-(To be added after the research log is complete.)
+## 8. Live Innovation & 8-Stage Data Pipeline
+- **Live App (`innovation/`):** Role-based Flask + `python-oracledb` (Thin mode) console connected to `d_29844_cyusa_museumtrack_db` with mandatory login (`APP_USERS`, `FN_AUTHENTICATE_USER`, `SP_CREATE_APP_USER` restricted to Super Admin) supporting `ADMIN`, `CURATOR`, `CONSERVATOR`, `CLERK`, and `BORROWER` roles. Uses `<your_password>` placeholders in `.env.example`.
+- **Pipeline Diagram:** `docs/pipeline/data_pipeline.png` (editable source: `docs/pipeline/data_pipeline.drawio`).
+
+## 9. Challenges & Future Work
+- **Challenges:** Handling key updates without `ON UPDATE CASCADE` in Oracle; preventing mutating-table errors (`ORA-04091`) using a compound trigger; ensuring `DENIED` audit logs survive trigger rollbacks via `PRAGMA AUTONOMOUS_TRANSACTION`.
+- **Future Work:** Automated email alerts for overdue institutional loans, barcode/RFID gallery check-in integration, and full Oracle APEX/ORDS deployment using the same `APP_USERS` authentication layer (`innovation/apex_guide.md`).
+
+## 10. References (APA 7th Edition)
+- Connolly, T., & Begg, C. (2015). *Database systems: A practical approach to design, implementation, and management* (6th ed.). Pearson.
+- Feuerstein, S., & Pribyl, B. (2014). *Oracle PL/SQL programming* (6th ed.). O'Reilly Media.
+- International Council of Museums. (2022). *ICOM guidelines for museum object loans and conservation documentation*. ICOM. https://icom.museum/
+- Oracle Corporation. (2021). *Oracle Database PL/SQL language reference (21c)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/
+- Oracle Corporation. (2021). *Oracle Database security guide (21c)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/21/dbseg/
+- The Metropolitan Museum of Art. (2024). *The Metropolitan Museum of Art Open Access CSV dataset*. GitHub. https://github.com/metmuseum/openaccess
