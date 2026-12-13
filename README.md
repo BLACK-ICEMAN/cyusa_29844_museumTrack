@@ -54,6 +54,11 @@ cyusa_29844_museumTrack/
 └── screenshots/                       # Verification evidence and execution screenshots
 ```
 
-
+## Phase I – Business Process Modeling
+- **Selected Process:** MuseumTrack Inter-Institutional Artwork Loan Process (request validation, conservation clearance, Chief Registrar approval, loan tracking, return inspection, and append-only compliance auditing under BR-01 to BR-10).
+- **Modeling Tool:** diagrams.net (draw.io)
+- **Published Diagram Link:** [View MuseumTrack BPMN Diagram](<PASTE_YOUR_DRAWIO_PUBLISHED_LINK_HERE>)
+- **Process Diagram (PDF):** [business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)
+- **Process Explanation (1-Page PDF):** [business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf)
 
 
